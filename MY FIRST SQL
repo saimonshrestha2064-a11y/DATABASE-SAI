@@ -1,0 +1,150 @@
+
+CREATE DATABASE CollegeDB;
+USE CollegeDB;
+
+-- =====================================
+-- CREATE TABLES
+-- =====================================
+
+CREATE TABLE Departments (
+    DepartmentID INT PRIMARY KEY,
+    DepartmentName VARCHAR(50)
+);
+
+CREATE TABLE Students (
+    StudentID INT PRIMARY KEY,
+    FirstName VARCHAR(50),
+    LastName VARCHAR(50),
+    Age INT,
+    DepartmentID INT,
+    Marks INT,
+    FOREIGN KEY (DepartmentID) REFERENCES Departments(DepartmentID)
+);
+
+-- =====================================
+-- INSERT DATA
+-- =====================================
+
+INSERT INTO Departments VALUES
+(1, 'Computer Science'),
+(2, 'Business'),
+(3, 'Engineering');
+
+INSERT INTO Students VALUES
+(101, 'Saimon', 'Shrestha', 20, 1, 85),
+(102, 'Ram', 'Thapa', 22, 2, 70),
+(103, 'Hari', 'Khadka', 21, 1, 90),
+(104, 'Sita', 'Rai', 23, 3, 60),
+(105, 'Gita', 'Gurung', 20, NULL, 75);
+
+-- =====================================
+-- SELECT
+-- =====================================
+
+SELECT * FROM Students;
+
+-- DISTINCT
+SELECT DISTINCT DepartmentID FROM Students;
+
+-- WHERE
+SELECT * FROM Students WHERE Age > 20;
+
+-- AND
+SELECT * FROM Students WHERE Age > 20 AND Marks > 65;
+
+-- OR
+SELECT * FROM Students WHERE Age = 20 OR Marks > 85;
+
+-- NOT
+SELECT * FROM Students WHERE NOT Age = 20;
+
+-- ORDER BY
+SELECT * FROM Students ORDER BY Marks DESC;
+
+-- NULL VALUES
+SELECT * FROM Students WHERE DepartmentID IS NULL;
+
+-- UPDATE
+UPDATE Students
+SET Marks = 95
+WHERE StudentID = 101;
+
+-- DELETE
+DELETE FROM Students
+WHERE StudentID = 105;
+
+-- LIMIT (TOP in MySQL)
+SELECT * FROM Students LIMIT 3;
+
+-- =====================================
+-- AGGREGATE FUNCTIONS
+-- =====================================
+
+SELECT MIN(Marks) AS LowestMarks FROM Students;
+SELECT MAX(Marks) AS HighestMarks FROM Students;
+SELECT COUNT(*) AS TotalStudents FROM Students;
+SELECT SUM(Marks) AS TotalMarks FROM Students;
+SELECT AVG(Marks) AS AverageMarks FROM Students;
+
+-- =====================================
+-- LIKE & WILDCARDS
+-- =====================================
+
+SELECT * FROM Students WHERE FirstName LIKE 'S%';
+SELECT * FROM Students WHERE LastName LIKE '%a';
+
+-- IN
+SELECT * FROM Students WHERE DepartmentID IN (1,3);
+
+-- BETWEEN
+SELECT * FROM Students WHERE Marks BETWEEN 70 AND 90;
+
+-- ALIASES
+SELECT FirstName AS Name, Marks AS Score FROM Students;
+
+-- =====================================
+-- JOINS
+-- =====================================
+
+-- INNER JOIN
+SELECT s.FirstName, d.DepartmentName
+FROM Students s
+INNER JOIN Departments d
+ON s.DepartmentID = d.DepartmentID;
+
+-- LEFT JOIN
+SELECT s.FirstName, d.DepartmentName
+FROM Students s
+LEFT JOIN Departments d
+ON s.DepartmentID = d.DepartmentID;
+
+-- RIGHT JOIN
+SELECT s.FirstName, d.DepartmentName
+FROM Students s
+RIGHT JOIN Departments d
+ON s.DepartmentID = d.DepartmentID;
+
+-- FULL JOIN (MySQL Alternative)
+SELECT s.FirstName, d.DepartmentName
+FROM Students s
+LEFT JOIN Departments d
+ON s.DepartmentID = d.DepartmentID
+
+UNION
+
+SELECT s.FirstName, d.DepartmentName
+FROM Students s
+RIGHT JOIN Departments d
+ON s.DepartmentID = d.DepartmentID;
+
+-- SELF JOIN
+SELECT A.FirstName AS Student1, B.FirstName AS Student2, A.DepartmentID
+FROM Students A
+JOIN Students B
+ON A.DepartmentID = B.DepartmentID
+AND A.StudentID <> B.StudentID;
+
+
+
+
+
